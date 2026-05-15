@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Eastern Route Hotel Website Packages</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#0b0b0b;
+  color:white;
+  overflow-x:hidden;
+}
+
+:root{
+  --primary:#d4a24c;
+  --dark:#111;
+  --card:#171717;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+  width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:var(--primary);
+  border-radius:20px;
+}
+
+/* HERO */
+
+.hero{
+  min-height:70vh;
+  background:
+  linear-gradient(rgba(0,0,0,0.78),rgba(0,0,0,0.82)),
+  url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1600&auto=format&fit=crop');
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:80px 8%;
+  position:relative;
+}
+
+.hero::before{
+  content:'';
+  position:absolute;
+  width:500px;
+  height:500px;
+  background:rgba(212,162,76,0.08);
+  filter:blur(100px);
+  border-radius:50%;
+  top:-100px;
+  right:-100px;
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  animation:fadeUp 1s ease;
+}
+
+.hero-content h1{
+  font-size:78px;
+  line-height:1.1;
+  margin-bottom:20px;
+  font-weight:800;
+}
+
+.hero-content h1 span{
+  color:var(--primary);
+}
+
+.hero-content p{
+  max-width:780px;
+  margin:auto;
+  color:#cfcfcf;
+  line-height:1.9;
+  font-size:18px;
+}
+
+.hero-buttons{
+  margin-top:40px;
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.hero-btn{
+  padding:16px 34px;
+  border-radius:50px;
+  text-decoration:none;
+  font-weight:700;
+  transition:0.4s;
+}
+
+.primary-btn{
+  background:var(--primary);
+  color:black;
+}
+
+.secondary-btn{
+  border:1px solid rgba(255,255,255,0.2);
+  color:white;
+}
+
+.hero-btn:hover{
+  transform:translateY(-5px);
+}
+
+/* SECTION */
+
+.packages{
+  padding:110px 8%;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:70px;
+}
+
+.section-title h2{
+  font-size:54px;
+  margin-bottom:15px;
+}
+
+.section-title p{
+  max-width:720px;
+  margin:auto;
+  color:#b8b8b8;
+  line-height:1.8;
+}
+
+/* PACKAGE GRID */
+
+.package-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(330px,1fr));
+  gap:35px;
+}
+
+/* CARD */
+
+.package-card{
+  background:var(--card);
+  border-radius:30px;
+  padding:42px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.06);
+  transition:0.5s;
+  opacity:0;
+  transform:translateY(40px);
+}
+
+.package-card.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.package-card:hover{
+  transform:translateY(-12px);
+  border-color:rgba(212,162,76,0.35);
+  box-shadow:0 20px 60px rgba(0,0,0,0.45);
+}
+
+.package-card::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:5px;
+  background:var(--primary);
+}
+
+.package-name{
+  font-size:34px;
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+.price{
+  font-size:48px;
+  color:var(--primary);
+  font-weight:800;
+  margin-bottom:22px;
+}
+
+.desc{
+  color:#bdbdbd;
+  line-height:1.8;
+  margin-bottom:24px;
+}
+
+/* BADGES */
+
+.badge{
+  position:absolute;
+  top:20px;
+  right:-45px;
+  padding:10px 55px;
+  transform:rotate(45deg);
+  font-size:13px;
+  font-weight:700;
+}
+
+.badge.gray{
+  background:#555;
+  color:white;
+}
+
+.badge.gold{
+  background:#b8860b;
+  color:black;
+}
+
+.badge.primary{
+  background:var(--primary);
+  color:black;
+}
+
+.badge.green{
+  background:#3fb950;
+  color:black;
+}
+
+.badge.red{
+  background:#ff5c5c;
+  color:black;
+}
+
+/* HIGHLIGHT */
+
+.highlight{
+  background:rgba(212,162,76,0.12);
+  border:1px solid rgba(212,162,76,0.3);
+  padding:16px;
+  border-radius:16px;
+  margin-bottom:28px;
+  color:#f5d28c;
+  line-height:1.7;
+  font-size:15px;
+}
+
+/* FEATURES */
+
+.features{
+  list-style:none;
+}
+
+.features li{
+  margin-bottom:15px;
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  line-height:1.7;
+  color:#dddddd;
+}
+
+.features li::before{
+  content:'✔';
+  color:var(--primary);
+  font-weight:bold;
+}
+
+/* BUTTON */
+
+.btn{
+  display:inline-block;
+  margin-top:35px;
+  padding:16px 32px;
+  background:var(--primary);
+  color:black;
+  text-decoration:none;
+  border-radius:50px;
+  font-weight:700;
+  transition:0.4s;
+}
+
+.btn:hover{
+  transform:translateY(-5px) scale(1.03);
+}
+
+/* WHY SECTION */
+
+.why{
+  padding:0 8% 110px;
+}
+
+.why-box{
+  background:linear-gradient(135deg,#151515,#0f0f0f);
+  border-radius:35px;
+  padding:70px;
+  text-align:center;
+  border:1px solid rgba(255,255,255,0.06);
+}
+
+.why-box h2{
+  font-size:50px;
+  margin-bottom:20px;
+}
+
+.why-box p{
+  max-width:850px;
+  margin:auto;
+  line-height:1.9;
+  color:#c5c5c5;
+  font-size:17px;
+}
+
+/* FOOTER */
+
+footer{
+  text-align:center;
+  padding:45px 20px;
+  border-top:1px solid rgba(255,255,255,0.06);
+  color:#888;
+  font-size:14px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+  .hero-content h1{
+    font-size:52px;
+  }
+
+  .section-title h2,
+  .why-box h2{
+    font-size:40px;
+  }
+
+}
+
+@media(max-width:600px){
+
+  .hero-content h1{
+    font-size:40px;
+  }
+
+  .hero-content p{
+    font-size:16px;
+  }
+
+  .packages,
+  .why{
+    padding-left:6%;
+    padding-right:6%;
+  }
+
+  .why-box{
+    padding:45px 25px;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <h1>
+      Eastern Route Hotel
+      <span>Website Packages</span>
+    </h1>
+
+    <p>
+      Premium hotel website solutions designed to help
+      Eastern Route Hotel attract more guests,
+      improve online branding, and increase customer engagement.
+    </p>
+
+    <div class="hero-buttons">
+
+      <a href="#packages" class="hero-btn primary-btn">
+        View Packages
+      </a>
+
+      <a href="#" class="hero-btn secondary-btn">
+        Contact Developer
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PACKAGES -->
+
+<section class="packages" id="packages">
+
+  <div class="section-title">
+
+    <h2>
+      Website Pricing Packages
+    </h2>
+
+    <p>
+      Flexible website packages tailored for hotels looking
+      to establish a modern and professional online presence.
+    </p>
+
+  </div>
+
+  <div class="package-grid">
+
+    <!-- BASIC -->
+
+    <div class="package-card">
+
+      <div class="badge gray">
+        LEAST POPULAR
+      </div>
+
+      <div class="package-name">
+        Basic Package
+      </div>
+
+      <div class="price">
+        UGX 900K
+      </div>
+
+      <div class="desc">
+        Perfect for hotels that need a professional online presence.
+      </div>
+
+      <div class="highlight"
+      style="
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+      color:#d0d0d0;
+      ">
+        A simple and affordable starting point for hotels
+        looking to establish an online presence.
+      </div>
+
+      <ul class="features">
+
+        <li>Modern responsive website</li>
+        <li>Home page design</li>
+        <li>Rooms & pricing section</li>
+        <li>About hotel section</li>
+        <li>Contact section</li>
+        <li>WhatsApp integration</li>
+        <li>Google Maps integration</li>
+        <li>Mobile-friendly design</li>
+        <li>Social media links</li>
+        <li>Fast loading website</li>
+        <li>Free hosting setup guidance</li>
+
+      </ul>
+
+      <a href="#" class="btn">
+        Get Started
+      </a>
+
+    </div>
+
+    <!-- STANDARD -->
+
+    <div class="package-card">
+
+      <div class="badge gold">
+        BETTER OPTION
+      </div>
+
+      <div class="package-name">
+        Standard Package
+      </div>
+
+      <div class="price">
+        UGX 1.3M
+      </div>
+
+      <div class="desc">
+        Ideal for hotels that want stronger customer engagement.
+      </div>
+
+      <div class="highlight">
+        A stronger business-focused package with better customer
+        interaction and professional website management features.
+      </div>
+
+      <ul class="features">
+
+        <li>Everything in Basic Package</li>
+        <li>Admin dashboard</li>
+        <li>Editable room pricing</li>
+        <li>Image gallery section</li>
+        <li>Booking request form</li>
+        <li>Testimonials/reviews section</li>
+        <li>Premium animations & sliders</li>
+        <li>SEO optimization</li>
+        <li>Custom domain connection</li>
+        <li>Google Business integration</li>
+
+      </ul>
+
+      <a href="#" class="btn">
+        Choose Package
+      </a>
+
+    </div>
+
+    <!-- PREMIUM -->
+
+    <div class="package-card">
+
+      <div class="badge primary">
+        MOST POPULAR
+      </div>
+
+      <div class="package-name">
+        Premium Package
+      </div>
+
+      <div class="price">
+        UGX 1.7M
+      </div>
+
+      <div class="desc">
+        Best for hotels that want a premium luxury website experience.
+      </div>
+
+      <div class="highlight">
+        Recommended for hotels that want to stand out professionally
+        and attract more premium customers online.
+      </div>
+
+      <ul class="features">
+
+        <li>Everything in Standard Package</li>
+        <li>Advanced admin dashboard</li>
+        <li>Editable rooms & pricing</li>
+        <li>Full hotel gallery management</li>
+        <li>Online room availability management</li>
+        <li>Multiple page website</li>
+        <li>Restaurant & services pages</li>
+        <li>Dark/light mode website</li>
+        <li>Professional premium UI/UX</li>
+        <li>Email inquiry integration</li>
+        <li>Enhanced security & optimization</li>
+
+      </ul>
+
+      <a href="#" class="btn">
+        Best Choice
+      </a>
+
+    </div>
+
+    <!-- BUSINESS -->
+
+    <div class="package-card">
+
+      <div class="badge green">
+        BUSINESS READY
+      </div>
+
+      <div class="package-name">
+        Business Package
+      </div>
+
+      <div class="price">
+        UGX 2.1M
+      </div>
+
+      <div class="desc">
+        Complete business-focused hotel website solution.
+      </div>
+
+      <div class="highlight">
+        Perfect for hotels ready to increase bookings,
+        strengthen branding, and compete with top hospitality businesses.
+      </div>
+
+      <ul class="features">
+
+        <li>Everything in Premium Package</li>
+        <li>Fully customized luxury website</li>
+        <li>Online booking system</li>
+        <li>Customer inquiry management</li>
+        <li>Staff/admin multi-user dashboard</li>
+        <li>Live chat or WhatsApp support integration</li>
+        <li>Premium animations & transitions</li>
+        <li>Performance optimization</li>
+        <li>Monthly analytics/report setup</li>
+        <li>Free future homepage redesign</li>
+
+      </ul>
+
+      <a href="#" class="btn">
+        Upgrade Business
+      </a>
+
+    </div>
+
+    <!-- EXECUTIVE -->
+
+    <div class="package-card">
+
+      <div class="badge red">
+        BEST OPTION
+      </div>
+
+      <div class="package-name">
+        Executive Package
+      </div>
+
+      <div class="price">
+        UGX 2.5M
+      </div>
+
+      <div class="desc">
+        Ultimate premium hotel website solution.
+      </div>
+
+      <div class="highlight">
+        Designed for hotels that want a world-class online presence
+        with premium branding, advanced systems, and maximum professionalism.
+      </div>
+
+      <ul class="features">
+
+        <li>Everything in Business Package</li>
+        <li>Full premium website customization</li>
+        <li>Advanced booking & reservation system</li>
+        <li>Premium admin management tools</li>
+        <li>Highest performance optimization</li>
+        <li>Priority feature updates</li>
+        <li>Advanced security protection</li>
+        <li>Premium business branding setup</li>
+        <li>1 month priority support & maintenance</li>
+        <li>Dedicated technical assistance</li>
+        <li>Future upgrade consultation included</li>
+
+      </ul>
+
+      <a href="#" class="btn">
+        Go Executive
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- WHY CHOOSE -->
+
+<section class="why">
+
+  <div class="why-box">
+
+    <h2>
+      Why a Professional Hotel Website Matters
+    </h2>
+
+    <p>
+      A modern hotel website helps customers trust your business,
+      discover your rooms and services online,
+      contact your hotel easily,
+      and increase direct bookings through a professional digital presence.
+      Your website becomes your hotel's online receptionist available 24/7.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  © 2026 Billy Hawkins — Web Developer
+
+</footer>
+
+<script>
+
+/* CARD SCROLL ANIMATION */
+
+const cards = document.querySelectorAll('.package-card');
+
+window.addEventListener('scroll', revealCards);
+
+function revealCards(){
+
+  const trigger = window.innerHeight - 100;
+
+  cards.forEach(card => {
+
+    const top = card.getBoundingClientRect().top;
+
+    if(top < trigger){
+
+      card.classList.add('show');
+
+    }
+
+  });
+
+}
+
+revealCards();
+
+/* BUTTON HOVER */
+
+const buttons = document.querySelectorAll('.btn');
+
+buttons.forEach(btn => {
+
+  btn.addEventListener('mouseenter', () => {
+
+    btn.style.transform = 'translateY(-5px) scale(1.03)';
+
+  });
+
+  btn.addEventListener('mouseleave', () => {
+
+    btn.style.transform = 'translateY(0) scale(1)';
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
